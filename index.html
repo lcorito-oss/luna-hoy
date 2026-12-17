@@ -1752,16 +1752,16 @@ function renderPhases(){
       const ev = row.ev, dt = new Date(ev.t);
       const dateText = dt.toLocaleDateString("es",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:TZ});
       const cls = ev.tipo === "Eclipse lunar" ? ' class="eclipse-entry"' : '';
-      return '<li' + cls + '>' + moon(elong(ev.t)) + '<div class="ocho-txt"><strong>' + ev.tipo + ' · ' + ev.nombre + '</strong><span>' + dateText + ' · ' + hora(dt) + (ev.nota ? ' · ' + ev.nota : '') + '</span></div></li>';
+      return '<li' + cls + '>' + moon(elong(ev.t), false, ev.t) + '<div class="ocho-txt"><strong>' + ev.tipo + ' · ' + ev.nombre + '</strong><span>' + dateText + ' · ' + hora(dt) + (ev.nota ? ' · ' + ev.nota : '') + '</span></div></li>';
     }
     const dt = new Date(row.t);
     const dateText = dt.toLocaleDateString("es",{weekday:"short",day:"numeric",month:"short",timeZone:TZ});
     const note = row.evs.map(ev => ev.nota).filter(Boolean).join(" ");
     if (row.evs.length){
-      return '<li>' + moon(row.i*90) + '<div class="ocho-txt"><strong>' + phaseTitle(row.i, row.evs) + '</strong><span>' + dateText + ' · ' + hora(dt) + (note ? ' · ' + note : '') + '</span></div></li>';
+      return '<li>' + moon(row.i*90, false, dt.getTime()) + '<div class="ocho-txt"><strong>' + phaseTitle(row.i, row.evs) + '</strong><span>' + dateText + ' · ' + hora(dt) + (note ? ' · ' + note : '') + '</span></div></li>';
     }
     const mid = '<div class="ocho-txt"><strong>' + phaseTitle(row.i, row.evs) + '</strong></div>';
-    return '<li>' + moon(row.i*90) + mid + '<span class="t">' + dateText + ' · ' + hora(dt) + '</span></li>';
+    return '<li>' + moon(row.i*90, false, dt.getTime()) + mid + '<span class="t">' + dateText + ' · ' + hora(dt) + '</span></li>';
   }).join("");
 }
 $("redmode").addEventListener("click", () => {

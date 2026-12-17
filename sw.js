@@ -1,4 +1,4 @@
-const CACHE = "luna-hoy-v11";
+const CACHE = "luna-hoy-v12";
 const ASSETS = [
   "./",
   "./index.html",
