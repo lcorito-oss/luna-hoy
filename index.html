@@ -1215,10 +1215,32 @@ const OCHO = [
 /* "Las 8 fases" desplegable: cerrada por defecto; la preferencia se guarda en localStorage. */
 let ochoOpen = false;
 try{ ochoOpen = localStorage.getItem('luna-hoy-ocho') === '1'; }catch(e){}
+// La proxima vez que la Luna este en cada fase, para orientar su lunita
+// como se vera esa noche desde San Francisco del Oro.
+function proximaFase(grados){
+  const ahora = Date.now();
+  let t0 = ahora, e0 = elong(t0);
+  for (let h = 1; h <= 24*32; h++){
+    const t1 = ahora + h*3600000, e1 = elong(t1);
+    const cruza = e0 <= grados && (e1 >= grados || e1 < e0) && !(e1 < e0 && grados > e0);
+    if (cruza || (e1 < e0 && grados <= e1)){
+      let lo = t0, hi = t1;
+      for (let i = 0; i < 24; i++){
+        const mid = (lo+hi)/2;
+        const em = elong(mid);
+        const antes = e0 <= grados ? (em >= e0 && em < grados) : (em >= e0 || em < grados);
+        if (antes) lo = mid; else hi = mid;
+      }
+      return (lo+hi)/2;
+    }
+    t0 = t1; e0 = e1;
+  }
+  return ahora;
+}
 function renderOcho(){
   $("ocho").innerHTML = '<h2><button type="button" class="ocho-toggle" aria-expanded="' + (ochoOpen ? 'true' : 'false') + '" aria-controls="ochoList">Las 8 fases<span class="ocho-chev" aria-hidden="true">▼</span></button></h2>'
     + '<div class="ocho-body" id="ochoList"><ul class="list">'
-    + OCHO.map((f,i) => '<li>' + moon(i*45) + '<div class="ocho-txt"><strong>' + f.n + '</strong><span>' + f.tip + '</span></div></li>').join("")
+    + OCHO.map((f,i) => '<li>' + moon(i*45, false, proximaFase(i*45)) + '<div class="ocho-txt"><strong>' + f.n + '</strong><span>' + f.tip + '</span></div></li>').join("")
     + '</ul></div>';
   $("ocho").classList.toggle("collapsed", !ochoOpen);
 }
